@@ -371,13 +371,13 @@
           "slot_index": 0
         }
       ],
-      "title": "S2 1/5   DR_17_ImpastoOil   0.35",
+      "title": "S2 1/5   DR_17_ImpastoOil   0.24",
       "properties": {
         "Node name for S&R": "LoraLoaderModelOnly"
       },
       "widgets_values": [
         "DR_17_ImpastoOil.safetensors",
-        0.35
+        0.24
       ]
     },
     {
@@ -411,13 +411,13 @@
           "slot_index": 0
         }
       ],
-      "title": "S2 2/5   ABFIG3_AbstractOil   0.22",
+      "title": "S2 2/5   ABFIG3_AbstractOil   0.16",
       "properties": {
         "Node name for S&R": "LoraLoaderModelOnly"
       },
       "widgets_values": [
         "ABFIG3_AbstractOil.safetensors",
-        0.22
+        0.16
       ]
     },
     {
@@ -451,13 +451,13 @@
           "slot_index": 0
         }
       ],
-      "title": "S2 3/5   YumingLi_Krea2   0.16",
+      "title": "S2 3/5   YumingLi_Krea2   0.25",
       "properties": {
         "Node name for S&R": "LoraLoaderModelOnly"
       },
       "widgets_values": [
         "YumingLi_Krea2.safetensors",
-        0.16
+        0.25
       ]
     },
     {
@@ -491,13 +491,13 @@
           "slot_index": 0
         }
       ],
-      "title": "S2 4/5   krea2_auroraNostalgia_AURORAL-1.1   0.12",
+      "title": "S2 4/5   krea2_auroraNostalgia_AURORAL-1.1   0.14",
       "properties": {
         "Node name for S&R": "LoraLoaderModelOnly"
       },
       "widgets_values": [
         "krea2_auroraNostalgia_AURORAL-1.1.safetensors",
-        0.12
+        0.14
       ]
     },
     {
@@ -949,7 +949,7 @@
         1,
         "euler",
         "simple",
-        0.28
+        0.31
       ]
     },
     {

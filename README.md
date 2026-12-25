@@ -1,6 +1,6 @@
 # 染风 · Ranfeng
 
-一套基于 Krea 2 Turbo FP8 的 ComfyUI 纯文生图厚涂油画插画工作流。主打宽幅斜扫平头刷笔触、戏剧性光影与**脸部及背景同图层的纯正油画质感**，通过**非对称两段采样**在保留大笔触张力的同时避免面部斑点与“网红磨皮脸”。默认输出 **2560 × 1344**，全程使用 ComfyUI 自带的 25 个节点，无需第三方自定义节点。
+一套基于 Krea 2 Turbo FP8 的 ComfyUI 纯文生图厚涂油画插画工作流。主打**焦区精微油画罩染 + 外围豪放平头刷厚涂**的古典虚实节奏，通过**非对称两段采样**让人物脸部与衣料、背景融在同一个油画图层里，兼顾细腻度与艺术笔触，避免面部斑点与“网红磨皮脸”。默认输出 **2560 × 1344**，全程使用 ComfyUI 自带的 25 个节点，无需第三方自定义节点。
 
 ![染风示例，斗笠细雨](preview.jpg)
 
@@ -10,13 +10,13 @@
 
 以下示例均由同一套工作流纯文生图直出（零参考图），对应提示词全部收录在 `examples/` 目录，可直接用命令行复现。
 
-![染风示例，戏幕金翠](preview_opera.jpg)
+![染风示例，昆曲水袖](preview_opera.jpg)
 
-**戏幕金翠**：昆曲后台伦勃朗式侧光与点翠厚涂，使用 [examples/opera.txt](examples/opera.txt) 与首段种子 `274619508`。
+**昆曲水袖**：素面真丝水袖与绛红披帛大褶块面，后台强侧光精微罩染，使用 [examples/opera.txt](examples/opera.txt) 与首段种子 `739154286`。
 
 ![染风示例，光隙琴声](preview_cellist.jpg)
 
-**光隙琴声**：萨金特式古典油画光影与色块塑形，使用 [examples/cellist.txt](examples/cellist.txt) 与首段种子 `905182347`。
+**光隙琴声**：萨金特式古典油画光影、焦区精微罩染与素丝厚涂，使用 [examples/cellist.txt](examples/cellist.txt) 与首段种子 `905182347`。
 
 ![染风示例，风崖白驹](preview_cliff_horse.jpg)
 
@@ -63,12 +63,12 @@ python install.py /path/to/ComfyUI --check
 
 ```powershell
 & $Python -X utf8 .\render.py
-& $Python -X utf8 .\render.py --prompt-file .\examples\opera.txt --seed 274619508
+& $Python -X utf8 .\render.py --prompt-file .\examples\opera.txt --seed 739154286
 & $Python -X utf8 .\render.py --prompt-file .\examples\cellist.txt --seed 905182347
 & $Python -X utf8 .\render.py --prompt-file .\prompt.txt --frame portrait --seed 123456
 ```
 
-第一条生成斗笠细雨默认示例。第二、三条分别复现戏幕金翠与光隙琴声。第四条读取自己准备的 UTF-8 提示词并切换竖幅（`--frame` 支持 `wide` 2560×1344、`landscape` 2560×1408、`portrait` 1536×2304）。网页中首段设为生成后随机，命令行默认固定示例种子。需要在网页重复同一构图时，把首段种子控制改为 `fixed`。
+第一条生成斗笠细雨默认示例。第二、三条分别复现昆曲水袖与光隙琴声。第四条读取自己准备的 UTF-8 提示词并切换竖幅（`--frame` 支持 `wide` 2560×1344、`landscape` 2560×1408、`portrait` 1536×2304）。网页中首段设为生成后随机，命令行默认固定示例种子。需要在网页重复同一构图时，把首段种子控制改为 `fixed`。
 
 ## 画风与参数
 
@@ -78,26 +78,26 @@ python install.py /path/to/ComfyUI --check
 | 文本与解码 | Qwen3-VL 4B FP8，类型 `krea2`，Qwen Image VAE（分块编解码 512 / 64） |
 | 第一段 | 1280 × 672，8 步，降噪 1.0 |
 | 像素放大 | 分块解码 → 4x-UltraSharp ×4 → Lanczos ×0.5 → 分块编码 |
-| 第二段 | 2560 × 1344，8 步，降噪 0.28，种子 43 |
+| 第二段 | 2560 × 1344，8 步，降噪 0.31，种子 43 |
 | 两段共用 | Euler，simple，CFG 1，负向条件清零 |
 
-两段均只加载模型权重（`LoraLoaderModelOnly`），文本编码器直连提示词。第一段负责立起大笔触、构图与光影关系；第二段在 2 倍像素放大后**主动下调厚涂 LoRA 权重并采用 0.28 低重绘**，保留衣料和背景的写意刷痕，同时避免高厚涂在放大阶段滋生颗粒斑点。
+两段均只加载模型权重（`LoraLoaderModelOnly`），文本编码器直连提示词。第一段以较高厚涂权重立起雕塑感骨相、大笔触与戏剧光影；第二段在 2 倍像素放大后**主动调低粗厚涂权重、小幅提升精绘油画权重并采用 0.31 重绘**，做到“焦区眉眼细腻通透、外围衣料背景大笔触饱满”，同时杜绝高厚涂放大时的颗粒斑点。
 
 | 顺序 | LoRA 文件 | 第一段权重 | 第二段权重 |
 | --- | --- | --- | --- |
-| 1 | `DR_17_ImpastoOil.safetensors` | 0.68 | 0.35 |
-| 2 | `ABFIG3_AbstractOil.safetensors` | 0.34 | 0.22 |
-| 3 | `YumingLi_Krea2.safetensors` | 0.16 | 0.16 |
-| 4 | `krea2_auroraNostalgia_AURORAL-1.1.safetensors` | 0.15 | 0.12 |
+| 1 | `DR_17_ImpastoOil.safetensors` | 0.68 | 0.24 |
+| 2 | `ABFIG3_AbstractOil.safetensors` | 0.34 | 0.16 |
+| 3 | `YumingLi_Krea2.safetensors` | 0.16 | 0.25 |
+| 4 | `krea2_auroraNostalgia_AURORAL-1.1.safetensors` | 0.15 | 0.14 |
 | 5 | `light_krea2_loraholic.safetensors` | 0.82 | 0.80 |
 
 想画竖图，可在网页中把空潜空间改为 `768 × 1152`，输出为 `1536 × 2304`；想画标准 16:9 横图，可改为 `1280 × 704`，输出为 `2560 × 1408`。全程已启用分块 VAE 编解码，8 GB 显存即可稳定跑完 2.5K 输出。
 
 ## 提示词写法与避坑
 
-- **让脸和背景长在同一个油画图层（最关键）**：句首保留触发词 `D15RPT3D, `。如果你希望人物呈现真正的艺术油画质感而不是“光滑网红脸贴在油画背景上”，**不要**对脸部写 `smooth creamy`、`flawless` 等磨皮词，改为直接描写**平头刷色块与冷暖明暗塑形**（例如 `painted unmistakably with visible confident flat-bristle oil brushstrokes and sculpted light-and-shadow color planes — warm sunlit ochre meeting cool shadowed slate-umber — completely free of glossy smoothing`），再配合侧光、逆光或强明暗交界线，人物脸部就会自然融进油画笔触里（参考 [examples/opera.txt](examples/opera.txt)、[examples/cellist.txt](examples/cellist.txt)、[examples/cliff_horse.txt](examples/cliff_horse.txt)）。
-- **避免脸部同质化**：少用千篇一律的“正面大头 + 瓜子脸杏眼”套话，多变换景别（中远景叙事、纯侧颜、垂眸、闭目）与具体骨相特征（颧骨、鼻梁、眉弓和情绪动作）。
-- **避免触发底角伪签名**：在 `CFG = 1` 且零负向条件下，正文中出现 `signature`、`watermark`、`canvas`、`lower corners` 等词反而容易在画布底角画出一串假签名。建议统一用 `Continuous unbroken painted strokes extending cleanly into all four corners.` 收尾。
+- **焦区精微罩染 + 外围豪放笔触（最佳平衡）**：句首保留触发词 `D15RPT3D, `。不要对脸写 `smooth creamy`、`flawless`（容易磨成塑料网红脸），也不要写过重的厚涂粗块压到五官上；推荐写**精微透明油画罩染 + 柔和笔触过渡**（`refined painterly delicacy — finely painted crisp eyelashes, soft feathered transitions of layered translucent oil glazes, preserving subtle authentic oil brushwork texture without heavy rough slabs or glossy plastic smoothing`），再让衣料与背景向外放开为平头刷厚涂（参考 [examples/opera.txt](examples/opera.txt)、[examples/cellist.txt](examples/cellist.txt)）。
+- **服饰宜素雅、慎堆繁复绣花/花丝**：厚涂油画搭配**素面真丝、亚麻、纯色大衣或围巾、竹编斗笠**等大明暗块面最显真人手绘质感；尽量少写 `intricate embroidery`、`filigree` 等繁密纹样，否则 8 步 Turbo 容易用连续扭曲的“一笔画曲线”糊花纹，显得不够自然。
+- **避免触发底角伪签名**：在 `CFG = 1` 且零负向条件下，正文中出现 `signature`、`watermark`、`canvas`、`lower corners`、`museum portraiture`、`classical craftsmanship` 等词容易在画布底角召出假签名。建议统一用 `Continuous unbroken painted strokes extending cleanly into all four corners.` 收尾。
 - **避免面部斑点与显老**：尽量不在提示词里写 `stippled`、`grain`、`tooth`、`coarse`、`spotless`、`reddish-auburn`（容易把斑点带到脸颊上），描写年轻人物时避免使用 `weathered`、`unretouched` 等会拉高视觉年龄的词。
 
 ## 来源与许可
