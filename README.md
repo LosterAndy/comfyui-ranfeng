@@ -2,9 +2,9 @@
 
 一套基于 Krea 2 Turbo FP8 的 ComfyUI 纯文生图厚涂油画插画工作流。主打**焦区精微油画罩染 + 外围豪放平头刷厚涂**的古典虚实节奏，通过**非对称两段采样**让人物脸部与衣料、背景融在同一个油画图层里，兼顾细腻度与艺术笔触，避免面部斑点与“网红磨皮脸”。默认输出 **2560 × 1344**，全程使用 ComfyUI 自带的 25 个节点，无需第三方自定义节点。
 
-![染风示例，斗笠细雨](preview.jpg)
+![染风示例，竹雨油伞](preview.jpg)
 
-用仓库内默认提示词与首段种子 `707392798` 生成。预览图压缩为 JPEG，实际输出为 PNG。
+**竹雨油伞**：用仓库内默认提示词与首段种子 `614829305` 生成。预览图压缩为 JPEG，实际输出为 PNG。
 
 ## 更多示例
 
@@ -18,13 +18,9 @@
 
 **光隙琴声**：萨金特式古典油画光影、焦区精微罩染与素丝厚涂，使用 [examples/cellist.txt](examples/cellist.txt) 与首段种子 `905182347`。
 
-![染风示例，风崖白驹](preview_cliff_horse.jpg)
+![染风示例，海崖白驹](preview_cliff_horse.jpg)
 
-**风崖白驹**：暴风海崖中远景叙事，使用 [examples/cliff_horse.txt](examples/cliff_horse.txt) 与首段种子 `417290853`。
-
-![染风示例，晴空逆光](preview_windsky.jpg)
-
-**晴空逆光**：明朗日光油画肖像，使用 [examples/windsky.txt](examples/windsky.txt) 与首段种子 `561695421`。
+**海崖白驹**：暴风海崖破云金光与中远景史诗冷暖撞色，使用 [examples/cliff_horse.txt](examples/cliff_horse.txt) 与首段种子 `417290853`。
 
 ## 安装
 
@@ -65,10 +61,11 @@ python install.py /path/to/ComfyUI --check
 & $Python -X utf8 .\render.py
 & $Python -X utf8 .\render.py --prompt-file .\examples\opera.txt --seed 739154286
 & $Python -X utf8 .\render.py --prompt-file .\examples\cellist.txt --seed 905182347
+& $Python -X utf8 .\render.py --prompt-file .\examples\cliff_horse.txt --seed 417290853
 & $Python -X utf8 .\render.py --prompt-file .\prompt.txt --frame portrait --seed 123456
 ```
 
-第一条生成斗笠细雨默认示例。第二、三条分别复现昆曲水袖与光隙琴声。第四条读取自己准备的 UTF-8 提示词并切换竖幅（`--frame` 支持 `wide` 2560×1344、`landscape` 2560×1408、`portrait` 1536×2304）。网页中首段设为生成后随机，命令行默认固定示例种子。需要在网页重复同一构图时，把首段种子控制改为 `fixed`。
+第一条生成封面示例《竹雨油伞》。第二至四条分别复现《昆曲水袖》《光隙琴声》与《海崖白驹》。最后一条读取自己准备的 UTF-8 提示词并切换竖幅（`--frame` 支持 `wide` 2560×1344、`landscape` 2560×1408、`portrait` 1536×2304）。网页中首段设为生成后随机，命令行默认固定示例种子。需要在网页重复同一构图时，把首段种子控制改为 `fixed`。
 
 ## 画风与参数
 
@@ -95,8 +92,8 @@ python install.py /path/to/ComfyUI --check
 
 ## 提示词写法与避坑
 
-- **焦区精微罩染 + 外围豪放笔触（最佳平衡）**：句首保留触发词 `D15RPT3D, `。不要对脸写 `smooth creamy`、`flawless`（容易磨成塑料网红脸），也不要写过重的厚涂粗块压到五官上；推荐写**精微透明油画罩染 + 柔和笔触过渡**（`refined painterly delicacy — finely painted crisp eyelashes, soft feathered transitions of layered translucent oil glazes, preserving subtle authentic oil brushwork texture without heavy rough slabs or glossy plastic smoothing`），再让衣料与背景向外放开为平头刷厚涂（参考 [examples/opera.txt](examples/opera.txt)、[examples/cellist.txt](examples/cellist.txt)）。
-- **服饰宜素雅、慎堆繁复绣花/花丝**：厚涂油画搭配**素面真丝、亚麻、纯色大衣或围巾、竹编斗笠**等大明暗块面最显真人手绘质感；尽量少写 `intricate embroidery`、`filigree` 等繁密纹样，否则 8 步 Turbo 容易用连续扭曲的“一笔画曲线”糊花纹，显得不够自然。
+- **焦区精微罩染 + 外围豪放笔触（最佳平衡）**：句首保留触发词 `D15RPT3D, `。不要对脸写 `smooth creamy`、`flawless`（容易磨成塑料网红脸），也不要写过重的厚涂粗块压到五官上；推荐写**精微透明油画罩染 + 柔和笔触过渡**（`refined painterly delicacy — finely painted crisp eyelashes, soft feathered transitions of layered translucent oil glazes, preserving subtle authentic oil brushwork texture without heavy rough slabs or glossy plastic smoothing`），再让衣料与背景向外放开为平头刷厚涂（参考仓库默认提示词与 `examples/`）。
+- **服饰宜素雅、慎堆繁复绣花/花丝**：厚涂油画搭配**素面真丝、亚麻、纯色大衣或围巾、竹编斗笠、素面油纸伞**等大明暗块面最显真人手绘质感；尽量少写 `intricate embroidery`、`filigree` 等繁密纹样，否则 8 步 Turbo 容易用连续扭曲的“一笔画曲线”糊花纹，显得不够自然。
 - **避免触发底角伪签名**：在 `CFG = 1` 且零负向条件下，正文中出现 `signature`、`watermark`、`canvas`、`lower corners`、`museum portraiture`、`classical craftsmanship` 等词容易在画布底角召出假签名。建议统一用 `Continuous unbroken painted strokes extending cleanly into all four corners.` 收尾。
 - **避免面部斑点与显老**：尽量不在提示词里写 `stippled`、`grain`、`tooth`、`coarse`、`spotless`、`reddish-auburn`（容易把斑点带到脸颊上），描写年轻人物时避免使用 `weathered`、`unretouched` 等会拉高视觉年龄的词。
 

@@ -18,7 +18,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8188)
     parser.add_argument("--prompt-file", type=Path, help="UTF-8 prompt")
-    parser.add_argument("--seed", type=int, default=707392798)
+    parser.add_argument("--seed", type=int, default=614829305)
     parser.add_argument("--frame", choices=FRAMES, default="wide")
     args = parser.parse_args()
     if not 0 <= args.seed < 2**53:
