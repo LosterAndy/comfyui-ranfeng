@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.safetensors
+*.pth
+*.part
+*.log
+.env*
+models/
+output/
+*.png
+*.7z
+*.zip
+prompt.txt

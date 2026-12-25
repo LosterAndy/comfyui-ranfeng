@@ -1,0 +1,305 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "krea2_turbo_fp8_scaled.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "qwen_image_vae.safetensors"
+    }
+  },
+  "52": {
+    "class_type": "UpscaleModelLoader",
+    "inputs": {
+      "model_name": "4x-UltraSharp.pth"
+    }
+  },
+  "20": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "DR_17_ImpastoOil.safetensors",
+      "strength_model": 0.68
+    }
+  },
+  "21": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "20",
+        0
+      ],
+      "lora_name": "ABFIG3_AbstractOil.safetensors",
+      "strength_model": 0.34
+    }
+  },
+  "22": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "21",
+        0
+      ],
+      "lora_name": "YumingLi_Krea2.safetensors",
+      "strength_model": 0.16
+    }
+  },
+  "23": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "22",
+        0
+      ],
+      "lora_name": "krea2_auroraNostalgia_AURORAL-1.1.safetensors",
+      "strength_model": 0.15
+    }
+  },
+  "24": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "23",
+        0
+      ],
+      "lora_name": "light_krea2_loraholic.safetensors",
+      "strength_model": 0.82
+    }
+  },
+  "60": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "lora_name": "DR_17_ImpastoOil.safetensors",
+      "strength_model": 0.35
+    }
+  },
+  "61": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "60",
+        0
+      ],
+      "lora_name": "ABFIG3_AbstractOil.safetensors",
+      "strength_model": 0.22
+    }
+  },
+  "62": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "61",
+        0
+      ],
+      "lora_name": "YumingLi_Krea2.safetensors",
+      "strength_model": 0.16
+    }
+  },
+  "63": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "62",
+        0
+      ],
+      "lora_name": "krea2_auroraNostalgia_AURORAL-1.1.safetensors",
+      "strength_model": 0.12
+    }
+  },
+  "64": {
+    "class_type": "LoraLoaderModelOnly",
+    "inputs": {
+      "model": [
+        "63",
+        0
+      ],
+      "lora_name": "light_krea2_loraholic.safetensors",
+      "strength_model": 0.8
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "D15RPT3D, A young Chinese wuxia swordswoman around twenty years old in three-quarter profile on the right half of the painting, glancing quietly downward with cool poised grace beneath the low tilted brim of a dark weathered woven bamboo conical hat with a vivid crimson silk ribbon fluttering sideways in the breeze. A dramatic narrow beam of warm golden sunlight cuts under the hat brim across her slender eye, straight nose bridge, smooth even luminous cheek, quiet matte lips, and pale ivory linen shoulder, with fine luminous rain droplets and delicate slanted rain streaks catching light in the dark air. Deep atmospheric backdrop filled with broad sweeping diagonal oil brushwork in dark burnt umber, mossy olive, muted burgundy, ochre, and dusty slate. Expressive cinematic widescreen digital oil painting filling the entire frame edge to edge. A strikingly beautiful young East Asian woman around twenty years old with classical Chinese cinema elegance: graceful natural oval face, straight refined nose bridge, natural fine dark eyebrows, clear expressive slender almond eyes, and quiet smooth matte muted-rose lips. Her face, cheeks, forehead, and neck are rendered with smooth creamy blended oil glazes and clean even luminous ivory skin tones, softly sculpted by warm directional sunlight and cool muted shadows. Her clothing and the sweeping background are painted with broad diagonal flat-bristle oil strokes, soft dry-brush sweeps, and velvety layered painterly passages. Radiant cinematic backlighting illuminating translucent fabrics, soft warm rim glow along cheekbones and collarbones, and fine sunlit flyaway hair strands, with lost and found edges where shoulders and garments dissolve naturally into sweeping diagonal brushwork. Continuous unbroken painted strokes extending cleanly into all four corners."
+    }
+  },
+  "5": {
+    "class_type": "ConditioningZeroOut",
+    "inputs": {
+      "conditioning": [
+        "4",
+        0
+      ]
+    }
+  },
+  "6": {
+    "class_type": "EmptyLatentImage",
+    "inputs": {
+      "width": 1280,
+      "height": 672,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "24",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 707392798,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "51": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "53": {
+    "class_type": "ImageUpscaleWithModel",
+    "inputs": {
+      "upscale_model": [
+        "52",
+        0
+      ],
+      "image": [
+        "51",
+        0
+      ]
+    }
+  },
+  "54": {
+    "class_type": "ImageScaleBy",
+    "inputs": {
+      "image": [
+        "53",
+        0
+      ],
+      "upscale_method": "lanczos",
+      "scale_by": 0.5
+    }
+  },
+  "55": {
+    "class_type": "VAEEncodeTiled",
+    "inputs": {
+      "pixels": [
+        "54",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "9": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "64",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "55",
+        0
+      ],
+      "seed": 43,
+      "steps": 8,
+      "cfg": 1.0,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 0.28
+    }
+  },
+  "10": {
+    "class_type": "VAEDecodeTiled",
+    "inputs": {
+      "samples": [
+        "9",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "tile_size": 512,
+      "overlap": 64,
+      "temporal_size": 64,
+      "temporal_overlap": 8
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "Ranfeng"
+    }
+  }
+}
